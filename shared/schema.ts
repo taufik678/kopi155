@@ -10,9 +10,9 @@ export const products = pgTable("products", {
   description: text("description").notNull(),
   imageUrl: text("image_url").notNull(),
   category: text("category").notNull(),
-  weight: text("weight").notNull().default("250g"),
-  roastLevel: text("roast_level"),
-  origin: text("origin").default("Wonosalam"),
+  weight: text("weight").notNull(),
+  roastLevel: text("roast_level").notNull(),
+  origin: text("origin").notNull(),
 });
 
 export const cartItems = pgTable("cart_items", {

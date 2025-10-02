@@ -1,18 +1,22 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Features } from "@/components/Features";
 import { ProductGrid } from "@/components/ProductGrid";
 import { Footer } from "@/components/Footer";
 import { CartDrawer, CartItemType } from "@/components/CartDrawer";
-import { mockProducts, type Product } from "@/lib/products";
+import { type Product } from "@/lib/products";
 import { useToast } from "@/hooks/use-toast";
 
 export default function Home() {
-  // TODO: remove mock functionality - replace with API state management
   const [cartOpen, setCartOpen] = useState(false);
   const [cartItems, setCartItems] = useState<CartItemType[]>([]);
   const { toast } = useToast();
+
+  const { data: products = [], isLoading } = useQuery<Product[]>({
+    queryKey: ['/api/products'],
+  });
 
   const handleAddToCart = (product: Product) => {
     setCartItems((prev) => {
@@ -69,6 +73,17 @@ export default function Home() {
     }
   };
 
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center">
+          <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-primary border-r-transparent mb-4"></div>
+          <p className="text-muted-foreground">Memuat produk...</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-background">
       <Header cartItemCount={totalItems} onCartClick={() => setCartOpen(true)} />
@@ -77,7 +92,7 @@ export default function Home() {
         <Features />
         <div id="products">
           <ProductGrid
-            products={mockProducts}
+            products={products}
             onAddToCart={handleAddToCart}
             onProductClick={(product) => console.log("Product clicked:", product)}
           />
