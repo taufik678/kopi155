@@ -1,4 +1,4 @@
-import { ShoppingCart, Menu, Coffee } from "lucide-react";
+import { ShoppingCart, Menu, Coffee, LayoutDashboard } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ThemeToggle } from "./ThemeToggle";
@@ -34,28 +34,33 @@ export function Header({ cartItemCount = 0, onCartClick }: HeaderProps) {
           <Link href="/contact" className="text-sm font-medium text-foreground hover:text-primary transition-colors" data-testid="link-kontak">
             Kontak
           </Link>
+          <Link href="/dashboard" className="text-sm font-medium text-foreground hover:text-primary transition-colors" data-testid="link-dashboard">
+            Dashboard
+          </Link>
         </nav>
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Button
-            variant="ghost"
-            size="icon"
-            className="relative"
-            onClick={onCartClick}
-            data-testid="button-cart"
-          >
-            <ShoppingCart className="h-5 w-5" />
-            {cartItemCount > 0 && (
-              <Badge
-                variant="destructive"
-                className="absolute -right-1 -top-1 h-5 min-w-5 rounded-full px-1 text-xs"
-                data-testid="badge-cart-count"
-              >
-                {cartItemCount}
-              </Badge>
-            )}
-          </Button>
+          {onCartClick && (
+            <Button
+              variant="ghost"
+              size="icon"
+              className="relative"
+              onClick={onCartClick}
+              data-testid="button-cart"
+            >
+              <ShoppingCart className="h-5 w-5" />
+              {cartItemCount > 0 && (
+                <Badge
+                  variant="destructive"
+                  className="absolute -right-1 -top-1 h-5 min-w-5 rounded-full px-1 text-xs"
+                  data-testid="badge-cart-count"
+                >
+                  {cartItemCount}
+                </Badge>
+              )}
+            </Button>
+          )}
 
           <Sheet>
             <SheetTrigger asChild className="md:hidden">
@@ -76,6 +81,10 @@ export function Header({ cartItemCount = 0, onCartClick }: HeaderProps) {
                 </Link>
                 <Link href="/contact" className="text-lg font-medium text-foreground hover:text-primary transition-colors" data-testid="link-mobile-kontak">
                   Kontak
+                </Link>
+                <Link href="/dashboard" className="text-lg font-medium text-foreground hover:text-primary transition-colors flex items-center gap-2" data-testid="link-mobile-dashboard">
+                  <LayoutDashboard className="h-5 w-5" />
+                  Dashboard
                 </Link>
               </nav>
             </SheetContent>
