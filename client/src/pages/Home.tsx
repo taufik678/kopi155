@@ -57,11 +57,28 @@ export default function Home() {
   };
 
   const handleCheckout = () => {
-    toast({
-      title: "Checkout",
-      description: "Fitur checkout akan segera tersedia",
+    const whatsappNumber = "6285745505725";
+    let message = "Halo, saya ingin memesan:\n\n";
+    
+    cartItems.forEach((item) => {
+      message += `- ${item.product.name} (${item.quantity}x) - Rp ${(item.product.price * item.quantity).toLocaleString('id-ID')}\n`;
     });
-    console.log("Checkout with items:", cartItems);
+    
+    const subtotal = cartItems.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+    const shipping = 15000;
+    const total = subtotal + shipping;
+    
+    message += `\nSubtotal: Rp ${subtotal.toLocaleString('id-ID')}`;
+    message += `\nOngkir: Rp ${shipping.toLocaleString('id-ID')}`;
+    message += `\nTotal: Rp ${total.toLocaleString('id-ID')}`;
+    
+    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
+    
+    toast({
+      title: "Menghubungkan ke WhatsApp",
+      description: "Lanjutkan pemesanan melalui WhatsApp",
+    });
   };
 
   const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
